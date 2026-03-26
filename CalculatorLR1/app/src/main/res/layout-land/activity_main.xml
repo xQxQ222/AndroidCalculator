@@ -1,0 +1,441 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity">
+
+    <FrameLayout
+        android:id="@+id/frameLayout"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="4dp"
+        app:layout_constraintBottom_toTopOf="@+id/guideline_h"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:id="@+id/resultView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="bottom|end"
+            android:maxLines="1"
+            android:text="@string/default_value"
+            android:textSize="32sp"
+            app:autoSizeMaxTextSize="32sp"
+            app:autoSizeMinTextSize="12sp"
+            app:autoSizeTextType="uniform" />
+    </FrameLayout>
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_h"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.25" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:padding="2dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/guideline_h">
+
+        <Button
+            android:id="@+id/memory_clear"
+            style="@style/Widget.MaterialComponents.Button"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="1dp"
+            android:layout_marginStart="1dp"
+            android:text="@string/memory_clear_sign"
+            android:textSize="12sp"
+            app:layout_constraintBottom_toTopOf="@+id/sin_button"
+            app:layout_constraintEnd_toStartOf="@+id/memory_read"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_weight="1" />
+
+        <Button
+            android:id="@+id/sin_button"
+            style="@style/Widget.MaterialComponents.Button"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="1dp"
+            android:text="@string/sin_sign"
+            android:textSize="12sp"
+            app:layout_constraintBottom_toTopOf="@+id/cos_button"
+            app:layout_constraintEnd_toStartOf="@+id/number_7"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/memory_clear"
+            app:layout_constraintVertical_weight="1" />
+
+        <Button
+            android:id="@+id/cos_button"
+            style="@style/Widget.MaterialComponents.Button"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="1dp"
+            android:text="@string/cos_sign"
+            android:textSize="12sp"
+            app:layout_constraintBottom_toTopOf="@+id/tg_button"
+            app:layout_constraintEnd_toStartOf="@+id/number_4"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/sin_button"
+            app:layout_constraintVertical_weight="1" />
+
+        <Button
+            android:id="@+id/tg_button"
+            style="@style/Widget.MaterialComponents.Button"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="1dp"
+            android:text="@string/tg_sign"
+            android:textSize="12sp"
+            app:layout_constraintBottom_toTopOf="@+id/ctg_button"
+            app:layout_constraintEnd_toStartOf="@+id/number_1"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/cos_button"
+            app:layout_constraintVertical_weight="1" />
+
+        <Button
+            android:id="@+id/ctg_button"
+            style="@style/Widget.MaterialComponents.Button"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="1dp"
+            android:text="@string/ctg_sign"
+            android:textSize="12sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/pi_button"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/tg_button"
+            app:layout_constraintVertical_weight="1" />
+
+        <Button
+            android:id="@+id/memory_read"
+            style="@style/Widget.MaterialComponents.Button"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="1dp"
+            android:text="@string/memory_read_sign"
+            android:textSize="12sp"
+            app:layout_constraintBottom_toTopOf="@+id/number_7"
+            app:layout_constraintEnd_toStartOf="@+id/memory_save"
+            app:layout_constraintStart_toEndOf="@+id/memory_clear"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_weight="1" />
+
+        <Button
+            android:id="@+id/number_7"
+            style="@style/Widget.MaterialComponents.Button"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="1dp"
+            android:text="@string/number_7"
+            app:layout_constraintBottom_toTopOf="@+id/number_4"
+            app:layout_constraintEnd_toStartOf="@+id/number_8"
+            app:layout_constraintStart_toEndOf="@+id/sin_button"
+            app:layout_constraintTop_toBottomOf="@+id/memory_read"
+            app:layout_constraintVertical_weight="1" />
+
+        <Button
+            android:id="@+id/number_4"
+            style="@style/Widget.MaterialComponents.Button"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="1dp"
+            android:text="@string/number_4"
+            app:layout_constraintBottom_toTopOf="@+id/number_1"
+            app:layout_constraintEnd_toStartOf="@+id/number_5"
+            app:layout_constraintStart_toEndOf="@+id/cos_button"
+            app:layout_constraintTop_toBottomOf="@+id/number_7"
+            app:layout_constraintVertical_weight="1" />
+
+        <Button
+            android:id="@+id/number_1"
+            style="@style/Widget.MaterialComponents.Button"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="1dp"
+            android:text="@string/number_1"
+            app:layout_constraintBottom_toTopOf="@+id/pi_button"
+            app:layout_constraintEnd_toStartOf="@+id/number_2"
+            app:layout_constraintStart_toEndOf="@+id/tg_button"
+            app:layout_constraintTop_toBottomOf="@+id/number_4"
+            app:layout_constraintVertical_weight="1" />
+
+        <Button
+            android:id="@+id/pi_button"
+            style="@style/Widget.MaterialComponents.Button"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="1dp"
+            android:text="@string/pi_sign"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/number_0"
+            app:layout_constraintStart_toEndOf="@+id/ctg_button"
+            app:layout_constraintTop_toBottomOf="@+id/number_1"
+            app:layout_constraintVertical_weight="1" />
+
+        <Button
+            android:id="@+id/memory_save"
+            style="@style/Widget.MaterialComponents.Button"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="1dp"
+            android:text="@string/memory_save_sign"
+            android:textSize="12sp"
+            app:layout_constraintBottom_toTopOf="@+id/number_8"
+            app:layout_constraintEnd_toStartOf="@+id/memory_plus"
+            app:layout_constraintStart_toEndOf="@+id/memory_read"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_weight="1" />
+
+        <Button
+            android:id="@+id/number_8"
+            style="@style/Widget.MaterialComponents.Button"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="1dp"
+            android:text="@string/number_8"
+            app:layout_constraintBottom_toTopOf="@+id/number_5"
+            app:layout_constraintEnd_toStartOf="@+id/number_9"
+            app:layout_constraintStart_toEndOf="@+id/number_7"
+            app:layout_constraintTop_toBottomOf="@+id/memory_save"
+            app:layout_constraintVertical_weight="1" />
+
+        <Button
+            android:id="@+id/number_5"
+            style="@style/Widget.MaterialComponents.Button"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="1dp"
+            android:text="@string/number_5"
+            app:layout_constraintBottom_toTopOf="@+id/number_2"
+            app:layout_constraintEnd_toStartOf="@+id/number_6"
+            app:layout_constraintStart_toEndOf="@+id/number_4"
+            app:layout_constraintTop_toBottomOf="@+id/number_8"
+            app:layout_constraintVertical_weight="1" />
+
+        <Button
+            android:id="@+id/number_2"
+            style="@style/Widget.MaterialComponents.Button"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="1dp"
+            android:text="@string/number_2"
+            app:layout_constraintBottom_toTopOf="@+id/number_0"
+            app:layout_constraintEnd_toStartOf="@+id/number_3"
+            app:layout_constraintStart_toEndOf="@+id/number_1"
+            app:layout_constraintTop_toBottomOf="@+id/number_5"
+            app:layout_constraintVertical_weight="1" />
+
+        <Button
+            android:id="@+id/number_0"
+            style="@style/Widget.MaterialComponents.Button"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="1dp"
+            android:text="@string/number_0"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/comma_button"
+            app:layout_constraintStart_toEndOf="@+id/pi_button"
+            app:layout_constraintTop_toBottomOf="@+id/number_2"
+            app:layout_constraintVertical_weight="1" />
+
+        <Button
+            android:id="@+id/memory_plus"
+            style="@style/Widget.MaterialComponents.Button"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="1dp"
+            android:text="@string/memory_plus_sign"
+            android:textSize="12sp"
+            app:layout_constraintBottom_toTopOf="@+id/number_9"
+            app:layout_constraintEnd_toStartOf="@+id/memory_minus"
+            app:layout_constraintStart_toEndOf="@+id/memory_save"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_weight="1" />
+
+        <Button
+            android:id="@+id/number_9"
+            style="@style/Widget.MaterialComponents.Button"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="1dp"
+            android:text="@string/number_9"
+            app:layout_constraintBottom_toTopOf="@+id/number_6"
+            app:layout_constraintEnd_toStartOf="@+id/percent_button"
+            app:layout_constraintStart_toEndOf="@+id/number_8"
+            app:layout_constraintTop_toBottomOf="@+id/memory_plus"
+            app:layout_constraintVertical_weight="1" />
+
+        <Button
+            android:id="@+id/number_6"
+            style="@style/Widget.MaterialComponents.Button"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="1dp"
+            android:text="@string/number_6"
+            app:layout_constraintBottom_toTopOf="@+id/number_3"
+            app:layout_constraintEnd_toStartOf="@+id/divide_button"
+            app:layout_constraintStart_toEndOf="@+id/number_5"
+            app:layout_constraintTop_toBottomOf="@+id/number_9"
+            app:layout_constraintVertical_weight="1" />
+
+        <Button
+            android:id="@+id/number_3"
+            style="@style/Widget.MaterialComponents.Button"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="1dp"
+            android:text="@string/number_3"
+            app:layout_constraintBottom_toTopOf="@+id/comma_button"
+            app:layout_constraintEnd_toStartOf="@+id/plus_button"
+            app:layout_constraintStart_toEndOf="@+id/number_2"
+            app:layout_constraintTop_toBottomOf="@+id/number_6"
+            app:layout_constraintVertical_weight="1" />
+
+        <Button
+            android:id="@+id/comma_button"
+            style="@style/Widget.MaterialComponents.Button"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="1dp"
+            android:text="@string/comma_sign"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/minus_button"
+            app:layout_constraintStart_toEndOf="@+id/number_0"
+            app:layout_constraintTop_toBottomOf="@+id/number_3"
+            app:layout_constraintVertical_weight="1" />
+
+        <Button
+            android:id="@+id/memory_minus"
+            style="@style/Widget.MaterialComponents.Button"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="1dp"
+            android:text="@string/memory_minus_sign"
+            android:textSize="12sp"
+            app:layout_constraintBottom_toTopOf="@+id/percent_button"
+            app:layout_constraintEnd_toStartOf="@+id/clear_text"
+            app:layout_constraintStart_toEndOf="@+id/memory_plus"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_weight="1" />
+
+        <Button
+            android:id="@+id/percent_button"
+            style="@style/Widget.MaterialComponents.Button"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="1dp"
+            android:text="@string/percent_sign"
+            app:layout_constraintBottom_toTopOf="@+id/divide_button"
+            app:layout_constraintEnd_toStartOf="@+id/backspace_button"
+            app:layout_constraintStart_toEndOf="@+id/number_9"
+            app:layout_constraintTop_toBottomOf="@+id/memory_minus"
+            app:layout_constraintVertical_weight="1" />
+
+        <Button
+            android:id="@+id/divide_button"
+            style="@style/Widget.MaterialComponents.Button"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="1dp"
+            android:text="@string/divide_sign"
+            app:layout_constraintBottom_toTopOf="@+id/plus_button"
+            app:layout_constraintEnd_toStartOf="@+id/multiply_button"
+            app:layout_constraintStart_toEndOf="@+id/number_6"
+            app:layout_constraintTop_toBottomOf="@+id/percent_button"
+            app:layout_constraintVertical_weight="1" />
+
+        <Button
+            android:id="@+id/plus_button"
+            style="@style/Widget.MaterialComponents.Button"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="1dp"
+            android:text="@string/plus_sign"
+            app:layout_constraintBottom_toTopOf="@+id/minus_button"
+            app:layout_constraintEnd_toStartOf="@+id/equals_button"
+            app:layout_constraintStart_toEndOf="@+id/number_3"
+            app:layout_constraintTop_toBottomOf="@+id/divide_button"
+            app:layout_constraintVertical_weight="1" />
+
+        <Button
+            android:id="@+id/minus_button"
+            style="@style/Widget.MaterialComponents.Button"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="1dp"
+            android:text="@string/minus_sign"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/equals_button"
+            app:layout_constraintStart_toEndOf="@+id/comma_button"
+            app:layout_constraintTop_toBottomOf="@+id/plus_button"
+            app:layout_constraintVertical_weight="1" />
+
+        <Button
+            android:id="@+id/clear_text"
+            style="@style/Widget.MaterialComponents.Button"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="1dp"
+            android:text="@string/sign_clear"
+            app:layout_constraintBottom_toTopOf="@+id/backspace_button"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/memory_minus"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_weight="1" />
+
+        <Button
+            android:id="@+id/backspace_button"
+            style="@style/Widget.MaterialComponents.Button"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="1dp"
+            android:text="@string/backspace_sign"
+            app:layout_constraintBottom_toTopOf="@+id/multiply_button"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/percent_button"
+            app:layout_constraintTop_toBottomOf="@+id/clear_text"
+            app:layout_constraintVertical_weight="1" />
+
+        <Button
+            android:id="@+id/multiply_button"
+            style="@style/Widget.MaterialComponents.Button"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="1dp"
+            android:text="@string/multiply_sign"
+            app:layout_constraintBottom_toTopOf="@+id/equals_button"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/divide_button"
+            app:layout_constraintTop_toBottomOf="@+id/backspace_button"
+            app:layout_constraintVertical_weight="1" />
+
+        <Button
+            android:id="@+id/equals_button"
+            style="@style/Widget.MaterialComponents.Button"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_margin="1dp"
+            android:text="@string/equals_sign"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/plus_button"
+            app:layout_constraintTop_toBottomOf="@+id/multiply_button"
+            app:layout_constraintVertical_weight="2" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -25,6 +25,14 @@ public class MemoryHolder {
         return value;
     }
 
+    public void addToMemory(double value) {
+        this.value += value;
+    }
+
+    public void subtractFromMemory(double value) {
+        this.value -= value;
+    }
+
     public void clear() {
         value = 0;
     }

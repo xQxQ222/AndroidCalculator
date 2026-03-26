@@ -1,26 +1,33 @@
 <resources>
-    <string name="app_name">CalculatorLR1</string>
+    <string name="app_name">Калькулятор</string>
     <string name="plus_sign">+</string>
     <string name="minus_sign">-</string>
     <string name="equals_sign">=</string>
+    <string name="number_9">9</string>
+    <string name="number_8">8</string>
+    <string name="number_7">7</string>
+    <string name="number_6">6</string>
+    <string name="number_5">5</string>
     <string name="number_4">4</string>
-    <string name="number_2">2</string>
     <string name="number_3">3</string>
-    <string name="sign_clear">C</string>
+    <string name="number_2">2</string>
+    <string name="number_1">1</string>
+    <string name="number_0">0</string>
+    <string name="comma_sign">.</string>
     <string name="divide_sign">÷</string>
     <string name="multiply_sign">×</string>
     <string name="backspace_sign">⌫</string>
+    <string name="sign_clear">C</string>
     <string name="memory_clear_sign">MC</string>
+    <string name="memory_read_sign">MR</string>
+    <string name="memory_save_sign">MS</string>
     <string name="memory_plus_sign">M+</string>
     <string name="memory_minus_sign">M-</string>
-    <string name="memory_read_sign">MR</string>
-    <string name="number_7">7</string>
-    <string name="number_0">0</string>
-    <string name="comma_sign">,</string>
-    <string name="memory_save_sign">MS</string>
-    <string name="number_1">1</string>
-    <string name="number_6">6</string>
-    <string name="number_5">5</string>
-    <string name="number_8">8</string>
-    <string name="number_9">9</string>
+    <string name="sin_sign">sin</string>
+    <string name="cos_sign">cos</string>
+    <string name="tg_sign">tg</string>
+    <string name="ctg_sign">ctg</string>
+    <string name="pi_sign">π</string>
+    <string name="percent_sign">%</string>
+    <string name="default_value">0</string>
 </resources>
