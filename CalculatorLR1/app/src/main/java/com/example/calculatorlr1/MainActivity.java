@@ -53,6 +53,8 @@ public class MainActivity extends AppCompatActivity {
         setupMemoryButtons();
         setupDeleteButtons();
         setupHorizontalButtonsFunctions();
+        setupBackButton();
+
     }
 
     @Override
@@ -280,6 +282,10 @@ public class MainActivity extends AppCompatActivity {
         if (findViewById(R.id.percent_button) != null) {
             findViewById(R.id.percent_button).setOnClickListener(v -> handleOperator("%"));
         }
+    }
+
+    private void setupBackButton() {
+        findViewById(R.id.back_button).setOnClickListener(v -> finish());
     }
 
     private void showErrorDialog(String message) {
