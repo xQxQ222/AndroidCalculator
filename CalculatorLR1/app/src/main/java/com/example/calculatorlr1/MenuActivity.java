@@ -21,6 +21,11 @@ public class MenuActivity extends AppCompatActivity {
             startActivity(intent);
         });
 
+        findViewById(R.id.graphs_menu_button).setOnClickListener(v -> {
+            Intent intent = new Intent(MenuActivity.this, GraphsActivity.class);
+            startActivity(intent);
+        });
+
         findViewById(R.id.exit_menu_button).setOnClickListener(v -> {
             finishAffinity();
             System.exit(0);

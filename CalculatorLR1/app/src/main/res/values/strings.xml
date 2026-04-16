@@ -32,7 +32,8 @@
     <string name="default_value">0</string>
     <string name="program_name">Калькулятор</string>
     <string name="menu_calculator">Калькулятор</string>
-    <string name="menu_graphs">Графики</string>
+    <string name="menu_graphs">График</string>
     <string name="menu_exit">Выход</string>
     <string name="back_arrow">←</string>
+    <string name="build_label">Построить</string>
 </resources>
