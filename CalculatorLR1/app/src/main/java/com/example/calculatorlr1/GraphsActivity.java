@@ -9,6 +9,7 @@ import android.widget.Spinner;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
+import java.util.List;
 import java.util.function.DoubleUnaryOperator;
 
 public class GraphsActivity extends AppCompatActivity {
@@ -19,6 +20,7 @@ public class GraphsActivity extends AppCompatActivity {
     private GraphView graphView;
     private Spinner formulaSpinner;
     private boolean isBuilt = false;
+    private DbHelper dbHelper;
 
     private ArrayMap<String, DoubleUnaryOperator> formulas;
 
@@ -29,11 +31,13 @@ public class GraphsActivity extends AppCompatActivity {
         formulas = new ArrayMap<>();
         formulas.put("y=sin((5*cos(x))/2)", x -> Math.sin((5 * Math.cos(x)) / 2));
         formulas.put("y=sin(x)", Math::sin);
+        formulas.put("y=cos(x)", Math::cos);
 
         setContentView(R.layout.activity_graphs);
 
         graphView = findViewById(R.id.graph_view);
         formulaSpinner = findViewById(R.id.formula_spinner);
+        dbHelper = new DbHelper(this);
 
         initializeFormulasList();
 
@@ -60,7 +64,13 @@ public class GraphsActivity extends AppCompatActivity {
             String formulaKey = selected.toString();
             DoubleUnaryOperator formula = formulas.get(formulaKey);
             if (formula != null) {
-                graphView.setFormula(formula);
+                dbHelper.clearTable();
+                for (double x = -10.0; x <= 10.0; x += 0.05) {
+                    double y = formula.applyAsDouble(x);
+                    dbHelper.insertPoint(x, y);
+                }
+                List<Point> extrema = dbHelper.getExtrema();
+                graphView.setData(formula, extrema);
             }
         }
     }

@@ -11,6 +11,8 @@ import android.view.View;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.DoubleUnaryOperator;
 
 public class GraphView extends View {
@@ -21,9 +23,11 @@ public class GraphView extends View {
     private Paint gridPaint;
     private Paint graphPaint;
     private Paint textPaint;
+    private Paint extremaPaint;
     private Path graphPath;
 
     private DoubleUnaryOperator currentFormula = null;
+    private List<Point> extremaPoints = new ArrayList<>();
 
     public GraphView(Context context, @Nullable AttributeSet attrs) {
         super(context, attrs);
@@ -51,11 +55,17 @@ public class GraphView extends View {
         textPaint.setTextSize(30f);
         textPaint.setAntiAlias(true);
 
+        extremaPaint = new Paint();
+        extremaPaint.setColor(Color.RED);
+        extremaPaint.setStyle(Paint.Style.FILL);
+        extremaPaint.setAntiAlias(true);
+
         graphPath = new Path();
     }
 
-    public void setFormula(DoubleUnaryOperator formula) {
+    public void setData(DoubleUnaryOperator formula, List<Point> extrema) {
         this.currentFormula = formula;
+        this.extremaPoints = (extrema != null) ? extrema : new ArrayList<>();
         invalidate();
     }
 
@@ -65,9 +75,7 @@ public class GraphView extends View {
 
         int width = getWidth();
         int height = getHeight();
-        if (width <= 0 || height <= 0) {
-            return;
-        }
+        if (width <= 0 || height <= 0) return;
 
         float centerX = width / 2f;
         float centerY = height / 2f;
@@ -86,11 +94,11 @@ public class GraphView extends View {
 
         if (currentFormula == null) return;
 
+        float scaleX = width / (X_MAX - X_MIN);
         float scaleY = height / 4f;
 
         graphPath.reset();
         boolean first = true;
-
         for (float screenX = 0; screenX <= width; screenX += 2) {
             double xVal = X_MIN + (screenX / width) * (X_MAX - X_MIN);
             double yVal = currentFormula.applyAsDouble(xVal);
@@ -103,5 +111,11 @@ public class GraphView extends View {
             }
         }
         canvas.drawPath(graphPath, graphPaint);
+
+        for (Point p : extremaPoints) {
+            float screenX = centerX + (p.x * scaleX);
+            float screenY = centerY - (p.y * scaleY);
+            canvas.drawCircle(screenX, screenY, 12f, extremaPaint);
+        }
     }
 }
