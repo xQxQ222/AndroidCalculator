@@ -14,8 +14,10 @@
         android:layout_height="40dp"
         android:layout_marginStart="4dp"
         android:layout_marginTop="4dp"
+        android:fontFamily="sans-serif"
         android:text="@string/back_arrow"
-        android:textSize="18sp"
+        android:textAlignment="center"
+        android:textSize="20sp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
